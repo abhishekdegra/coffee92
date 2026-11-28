@@ -1,47 +1,173 @@
+import React from 'react'
 import { Link } from 'react-router-dom'
 import { Hero } from '../components/Hero'
+import { AnimatedSection } from '../components/ui/AnimatedSection'
+import { GoldDivider } from '../components/ui/GoldDivider'
+import { DishCard } from '../components/DishCard'
+import { PalateQuiz } from '../components/PalateQuiz'
+import { Testimonials } from '../components/Testimonials'
+import { Reservation } from '../components/Reservation'
 import { FEATURED_ITEMS, formatPrice } from '../data/menuData'
+import { GALLERY_IMAGES } from '../data/galleryData'
+import { ArrowRight } from 'lucide-react'
+import { buildResponsiveImageSrcSet } from '../utils/responsiveImage'
+import { SITE_CONFIG } from '../config/site'
 import storefront from '../assets/coffee-92-storefront.webp'
 
-export function HomePage() {
+export const HomePage: React.FC = () => {
+  const cafePicks = FEATURED_ITEMS.filter((item) => item.id !== 'brownie-frappe')
+  // Show 3 atmosphere images
+  const previewGallery = GALLERY_IMAGES.slice(0, 3)
+
   return (
-    <div className="coffee-page coffee-home">
+    <div className="overflow-x-hidden">
+      {/* 1. Cinematic 100vh Full Screen Hero */}
       <Hero />
 
-      <section className="coffee-shell coffee-featured" aria-labelledby="coffee-featured-heading">
-        <div className="coffee-section-heading">
-          <div>
-            <p className="coffee-kicker">On the menu</p>
-            <h2 id="coffee-featured-heading">Pick your first pour.</h2>
-          </div>
-          <Link className="coffee-text-link" to="/menu">View the full menu</Link>
-        </div>
-        <div className="coffee-feature-grid">
-          {FEATURED_ITEMS.map((item) => (
-            <Link className="coffee-feature" to={`/menu#${item.id}`} key={item.id}>
-              <img src={item.photo} alt="" loading="lazy" decoding="async" />
-              <div className="coffee-feature-content">
-                <span className="coffee-feature-label">{item.label}</span>
-                <div className="coffee-feature-title">
-                  <h3>{item.name}</h3>
-                  <span>{formatPrice(item.featuredPrice)}</span>
-                </div>
-                <p>{item.caption}</p>
+      {/* 2. Story Teaser Section */}
+      <AnimatedSection className="py-20 sm:py-28 bg-[#08090b] border-t border-[#d4af37]/15">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 relative">
+              <div className="overflow-hidden rounded-sm border border-[#d4af37]/35 shadow-[0_15px_40px_rgba(0,0,0,0.8)]">
+                <img
+                  src={storefront}
+                  alt={`${SITE_CONFIG.name} yellow storefront`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-80 sm:h-96 object-cover"
+                />
               </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+            </div>
 
-      <section className="coffee-shell coffee-visit" aria-labelledby="coffee-visit-heading">
-        <img src={storefront} alt="Coffee 92’s yellow storefront and open café entrance" loading="lazy" decoding="async" />
-        <div>
-          <p className="coffee-kicker">The café</p>
-          <h2 id="coffee-visit-heading">Look for the yellow awning.</h2>
-          <p>Take a seat, order your usual, or try something new from the coffee bar.</p>
-          <Link className="coffee-text-link" to="/story">Get to know Coffee 92</Link>
+            <div className="lg:col-span-6 space-y-5">
+              <span className="section-tag">
+                Our Café
+              </span>
+              <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-[#edebe6] leading-tight">
+                Look for the yellow awning
+              </h2>
+              <div className="w-16 h-[1.5px] bg-[#d4af37]" />
+              <p className="text-sm text-[#a5a8b5] font-normal sm:font-medium leading-relaxed">
+                Take a seat at <strong className="text-[#d4af37] font-semibold">{SITE_CONFIG.name}</strong> for espresso, cold brews, ice-cream frappés and a bite from the Snack Attack menu.
+              </p>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <Link
+                  to="/story"
+                  className="inline-flex max-w-full items-center gap-2 text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[#d4af37] hover:text-[#f7ecd7] border-b border-[#d4af37] pb-1 font-semibold group transition-colors leading-relaxed"
+                >
+                  Read Our Story
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
+
+      {/* 3. Curated Menu Teaser (3D Tilt Cards) */}
+      <AnimatedSection className="py-20 sm:py-28 bg-[#0c0e12] border-t border-[#d4af37]/15">
+        <div className="coffee-featured-container">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="section-tag">
+              Coffee Bar &amp; Snack Attack
+            </span>
+            <h2 className="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-[#edebe6] mt-2 mb-4 leading-tight">
+              Signature Brews &amp; Café Bites
+            </h2>
+            <GoldDivider className="my-4" />
+            <p className="font-serif italic text-base text-[#a5a8b5]">
+              A bold barrel brew, a smooth Spanish Latte, and a toasted panini for your coffee break.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {cafePicks.map((item) => (
+              <DishCard key={item.id} item={{
+                name: item.name,
+                description: item.caption,
+                price: formatPrice(item.featuredPrice),
+                image: item.photo,
+                subtitle: item.label,
+                isChefSpecial: item.signature,
+              }} />
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              to="/menu"
+              className="inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-gradient-to-r from-[#d4af37] via-[#f3d994] to-[#caa065] text-[#08090b] font-sans uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[10px] sm:text-xs font-semibold py-4 px-4 sm:px-9 shadow-[0_4px_24px_rgba(212,175,55,0.25)] hover:brightness-105 transition-all leading-relaxed"
+            >
+              <span>Explore the Complete Café Menu</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* 4. Interactive Sommelier Palate Pairing Quiz (User requested on HomePage) */}
+      <PalateQuiz />
+
+      {/* 5. Atmosphere Bento Preview */}
+      <AnimatedSection className="py-20 sm:py-28 bg-[#08090b] border-t border-[#d4af37]/15">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="section-tag">
+              The Sanctuary
+            </span>
+            <h2 className="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-[#edebe6] mt-2 mb-4 leading-tight">
+              Visual Ambiance
+            </h2>
+            <GoldDivider className="my-4" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {previewGallery.map((img) => (
+              <div
+                key={img.id}
+                className="relative overflow-hidden rounded-sm border border-[#d4af37]/25 h-72 group shadow-xl"
+              >
+                <img
+                  src={img.image}
+                  srcSet={buildResponsiveImageSrcSet(img.image)}
+                  sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) 33vw, 400px"
+                  alt={img.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08090b]/90 via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="text-[10px] uppercase tracking-widest text-[#d4af37] block mb-1">
+                    {img.category}
+                  </span>
+                  <h4 className="font-cinzel text-sm sm:text-base text-[#f5eedf] font-semibold">
+                    {img.title}
+                  </h4>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Link
+              to="/gallery"
+              className="inline-flex max-w-full items-center gap-2 text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[#d4af37] hover:text-[#f7ecd7] border-b border-[#d4af37] pb-1 font-semibold group transition-colors leading-relaxed"
+            >
+              View Complete Architectural Gallery &amp; Lightbox
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* 6. Critic Accolades & Guest Reviews (User requested on HomePage) */}
+      <Testimonials />
+
+      {/* 7. Full VIP Table Reservation Experience with Visual Salon Selector */}
+      <Reservation />
     </div>
   )
 }

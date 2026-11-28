@@ -105,7 +105,7 @@ export const FEATURED_ITEMS = MENU_SECTIONS.flatMap((section) =>
   section.items.flatMap((item) => {
     const feature = featuredPhotos[item.id as keyof typeof featuredPhotos]
     const featuredPrice = item.price ?? item.hot ?? item.iced
-    return feature && featuredPrice !== undefined ? [{ ...item, ...feature, featuredPrice }] : []
+    return feature && featuredPrice !== undefined ? [{ ...item, ...feature, featuredPrice, sectionId: section.id }] : []
   }),
 )
 

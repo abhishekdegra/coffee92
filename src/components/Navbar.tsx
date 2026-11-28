@@ -30,13 +30,14 @@ export const Navbar: React.FC = () => {
   // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false)
-  }, [location.pathname])
+    if (!location.hash) window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [location.pathname, location.hash])
 
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Our Story', path: '/story' },
-    { name: 'Menu', path: '/menu' },
-    { name: 'Gallery', path: '/gallery' },
+    { name: 'Curated Menu', path: '/menu' },
+    { name: 'Ambience', path: '/gallery' },
     { name: 'Contact', path: '/contact' },
   ]
 
@@ -62,7 +63,7 @@ export const Navbar: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-[#d4af37] animate-pulse" />
             </div>
             <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] text-[#caa065] font-sans font-medium">
-              Coffee bar &amp; café
+              Coffee Bar &amp; Café
             </span>
           </Link>
 
@@ -176,14 +177,14 @@ export const Navbar: React.FC = () => {
 
               <a
                 href={SITE_CONFIG.buildWhatsAppUrl(
-                  `Hello ${SITE_CONFIG.name}, I would like to ask about table availability.`
+                  `Hello ${SITE_CONFIG.name} Restaurant, I would like to inquire about a table reservation.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full border border-[#25D366]/60 text-[#25D366] font-sans text-xs uppercase tracking-[0.2em] py-3 text-center flex items-center justify-center gap-2 hover:bg-[#25D366]/10 rounded-sm"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                Chat on WhatsApp
+                Direct WhatsApp Concierge
               </a>
             </div>
           </motion.div>
