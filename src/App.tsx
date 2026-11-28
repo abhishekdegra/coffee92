@@ -8,9 +8,6 @@ import { Loader } from './components/Loader'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { ScrollToTop } from './components/ScrollToTop'
 
-const BanyanSerpentScroll = lazy(() =>
-  import('./components/BanyanSerpentScroll').then((module) => ({ default: module.BanyanSerpentScroll })),
-)
 const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })))
 const MenuPage = lazy(() => import('./pages/MenuPage').then((module) => ({ default: module.MenuPage })))
 const StoryPage = lazy(() => import('./pages/StoryPage').then((module) => ({ default: module.StoryPage })))
@@ -94,13 +91,6 @@ export function App() {
         {loading && <Loader onComplete={finishIntro} />}
 
         <div inert={loading} className="relative min-h-screen bg-[#08090b] text-[#edebe6] selection:bg-[#d4af37] selection:text-[#08090b] font-sans antialiased overflow-x-clip flex flex-col justify-between transition-colors duration-500">
-          {/* Majestic Banyan Tree & Guardian Serpent Scroll Experience */}
-          {!loading && (
-            <Suspense fallback={null}>
-              <BanyanSerpentScroll />
-            </Suspense>
-          )}
-
           {/* Spacious Sticky Glass Navbar */}
           <Navbar />
 

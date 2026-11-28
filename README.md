@@ -1,13 +1,13 @@
 # Coffee 92
 
-A premium, cinematic fine-dining demo for Coffee 92. The experience combines a café storefront entrance, responsive storytelling, a living banyan-and-serpent scroll animation, curated menus, gallery, reservations, and contact flows.
+A coffee-first website demo for Coffee 92 with an animated storefront entrance, the café’s menu and prices, food and drink photography, gallery, reservation inquiries, and contact flows.
 
 ## Highlights
 
 - Fully responsive desktop, tablet, and mobile layouts
 - Photographic Coffee 92 storefront intro with hinged glass doors
 - Circadian dawn, day, dusk, and noir themes
-- Canvas-based banyan tree and serpent scroll experience
+- Full coffee and snack menu with hot and iced prices, signature favourites, and add-ons
 - Route-level code splitting and responsive image delivery
 - Smooth desktop scrolling with native mobile touch behavior
 - Accessible reduced-motion support
@@ -21,7 +21,6 @@ A premium, cinematic fine-dining demo for Coffee 92. The experience combines a c
 - Tailwind CSS 4
 - Framer Motion
 - Lenis smooth scrolling
-- HTML Canvas
 - Oxlint
 
 ## Local development

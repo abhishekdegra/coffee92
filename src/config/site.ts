@@ -9,7 +9,6 @@ const siteName = import.meta.env.VITE_SITE_NAME || 'Coffee 92'
 
 export const SITE_CONFIG = {
   name: siteName,
-  legalName: `${siteName} Restaurant & Fine Dining`,
   
   // WhatsApp Contact (digits only, e.g., 919876543210)
   whatsappNumber: cleanDigits(import.meta.env.VITE_WHATSAPP_NUMBER || '919876543210'),
@@ -19,7 +18,6 @@ export const SITE_CONFIG = {
   phoneTel: import.meta.env.VITE_CONTACT_PHONE_TEL || '+919876543210',
   email: import.meta.env.VITE_CONTACT_EMAIL || 'concierge@coffee92.example',
   
-  address: `The ${siteName} Estate, 42 King's Promenade, Diplomatic Enclave, New Delhi`,
   
   // Helper to construct secure, sanitized WhatsApp URLs
   buildWhatsAppUrl(messageText: string): string {

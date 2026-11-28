@@ -1,197 +1,112 @@
-import type { MenuItem } from '../types'
-import { SITE_CONFIG } from '../config/site'
+import barrelBrew from '../assets/coffee92-barrel-brew.webp'
+import spanishLatte from '../assets/coffee92-spanish-latte.webp'
+import brownieFrappe from '../assets/coffee92-brownie-frappe.webp'
+import panini from '../assets/coffee92-panini.webp'
 
-export const MENU_ITEMS: MenuItem[] = [
+interface MenuItem {
+  id: string
+  name: string
+  description?: string
+  price?: number
+  iced?: number
+  hot?: number
+  signature?: boolean
+}
+
+interface MenuSection {
+  id: string
+  title: string
+  note?: string
+  byTemperature?: boolean
+  items: MenuItem[]
+}
+
+export const MENU_SECTIONS: MenuSection[] = [
   {
-    id: 'starter-1',
-    name: 'Truffle-Infused Burrata',
-    subtitle: 'Black Truffle & Aged Balsamic',
-    description: 'Artisanal Puglia burrata, shaved black truffles, 25-year-aged Modena balsamic, micro basil, and toasted brioche crisps.',
-    price: 'INR 1,450',
-    category: 'starters',
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80',
-    tags: ['Vegetarian', 'Signature'],
-    isChefSpecial: true,
-    isVeg: true,
+    id: 'specials', title: 'Caffeine Specials',
+    items: [
+      { id: 'cold-brew-tonic', name: 'Cold Brew Tonic', description: 'Cold brew with tonic water.', price: 200 },
+      { id: 'classic-cold-brew', name: 'Classic Cold Brew', price: 200 },
+      { id: 'cold-brew-bold', name: 'Cold Brew Bold', price: 200 },
+      { id: 'barrel-brew', name: '92° Signature Barrel Brew', price: 250, signature: true },
+      { id: 'vietnamese-coffee', name: 'Vietnamese Coffee', description: 'Vietnamese-style drip coffee.', price: 180, signature: true },
+      { id: 'coconut-cloud', name: 'Coconut Cloud Coffee', description: 'Chilled coconut water finished with a silky layer of coffee foam.', price: 180 },
+      { id: 'mont-blanc', name: 'Mont Blanc', description: 'Cold brew and vanilla cream topped with orange zest.', price: 260 },
+      { id: 'aeropress', name: 'AeroPress', description: 'Clean, smooth coffee brewed fresh with the AeroPress.', price: 260 },
+      { id: 'affogato', name: 'Classic Affogato', description: 'Vanilla ice cream topped with espresso.', price: 180 },
+    ],
   },
   {
-    id: 'starter-2',
-    name: 'Hokkaido Scallop Carpaccio',
-    subtitle: 'Wild Scallops, Finger Lime & Yuzu',
-    description: 'Thinly sliced wild diver scallops, finger lime pearls, white ponzu emulsion, edible gold leaf, and cold-pressed yuzu oil.',
-    price: 'INR 1,850',
-    category: 'starters',
-    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80',
-    tags: ['Raw Bar', 'Gluten Free'],
-    isChefSpecial: false,
-    isVeg: false,
+    id: 'all-black', title: 'All Black', note: 'Without milk', byTemperature: true,
+    items: [
+      { id: 'espresso', name: 'Espresso', description: 'Bold and rich.', iced: 110, hot: 110 },
+      { id: 'americano', name: 'Americano', description: 'Freshly brewed espresso and water.', iced: 120, hot: 120 },
+      { id: 'coconut-americano', name: 'Coconut Americano', description: 'Coconut water topped with espresso.', iced: 160 },
+      { id: 'degree-espresso', name: '92° Degree Espresso', description: 'Orange or cranberry.', iced: 160, signature: true },
+      { id: 'espresso-fizz', name: 'Espresso Fizz', description: 'Tonic or ginger ale.', iced: 180 },
+      { id: 'mint-mojito-espresso', name: 'Mint Mojito Espresso', description: 'Mint mojito topped with espresso.', iced: 180 },
+    ],
   },
   {
-    id: 'starter-3',
-    name: 'Pan-Seared Duck Liver & Fig Glaze',
-    subtitle: 'Caramelized Fig & Spiced Brioche',
-    description: 'Pan-seared Hudson Valley duck liver, caramelized Mission fig compote, spiced gingerbread crumble, and port wine reduction.',
-    price: 'INR 2,200',
-    category: 'starters',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
-    tags: ['French-Inspired'],
-    isChefSpecial: true,
-    isVeg: false,
+    id: 'espresso-bar', title: 'Classic Espresso Bar', note: 'With milk', byTemperature: true,
+    items: [
+      { id: 'cappuccino', name: 'Cappuccino', description: 'Espresso with steamed milk and a thick layer of microfoam.', hot: 140 },
+      { id: 'flat-white', name: 'Flat White', description: 'A higher proportion of espresso to milk than a latte.', hot: 140 },
+      { id: 'macchiato', name: 'Macchiato', description: 'Espresso with a little foamed milk.', hot: 140 },
+      { id: 'latte', name: 'Latte', description: 'Espresso, steamed milk and a thin layer of milk foam.', iced: 140, hot: 140 },
+      { id: 'cortado', name: 'Cortado', description: 'Equal parts espresso and steamed milk.', iced: 140, hot: 140 },
+      { id: 'spanish-latte', name: 'Spanish Latte', description: 'Espresso, milk and condensed milk.', iced: 160, hot: 160, signature: true },
+      { id: 'biscoff-latte', name: 'Biscoff Latte', description: 'Espresso, milk and Biscoff spread.', iced: 180, hot: 180 },
+      { id: 'cafe-mocha', name: 'Café Mocha', description: 'Espresso, steamed milk and chocolate.', iced: 160, hot: 160, signature: true },
+      { id: 'pumpkin-spice-latte', name: 'Pumpkin Spice Latte', description: 'Espresso with milk and pumpkin spice.', iced: 180, hot: 180 },
+    ],
   },
   {
-    id: 'starter-4',
-    name: 'Wild Forest Morel Soup',
-    subtitle: 'Morels, Porcini & Truffle Foam',
-    description: 'Creamy roasted morel and porcini soup, airy white truffle foam, crisp sage, and a Parmesan wafer.',
-    price: 'INR 1,250',
-    category: 'starters',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80',
-    tags: ['Vegetarian', 'Warm Starter'],
-    isChefSpecial: false,
-    isVeg: true,
+    id: 'frappes', title: 'Frappés', note: 'Blended with ice cream',
+    items: [
+      { id: 'classic-frappe', name: 'Classic Frappé', price: 160 },
+      { id: 'mocha-frappe', name: 'Mocha Frappé', price: 180 },
+      { id: 'brownie-frappe', name: 'Brownie Signature Frappé', price: 200, signature: true },
+      { id: 'biscoff-frappe', name: 'Crunchy Biscoff Frappé', price: 200 },
+    ],
   },
   {
-    id: 'main-1',
-    name: 'A5 Miyazaki Wagyu Tenderloin',
-    subtitle: 'Charcoal-Grilled with Bone Marrow Sauce',
-    description: 'Grilled over Binchotan charcoal with buttery potato puree, bone marrow red-wine sauce, and glazed heritage carrots.',
-    price: 'INR 4,800',
-    category: 'mains',
-    image: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=900&q=80',
-    tags: ['Signature', 'Charcoal Grilled'],
-    isChefSpecial: true,
-    isVeg: false,
+    id: 'snacks', title: 'Snack Attack',
+    items: [
+      { id: 'garden-panini', name: 'Garden Crunch Panini', description: 'Vegetable-loaded toasted panini with potato wedges.', price: 265 },
+      { id: 'paneer-panini', name: 'Paneer Panini', description: 'Crispy paneer in toasted panini bread with potato wedges.', price: 320 },
+      { id: 'seoul-cheese-bun', name: 'Seoul Style Cheese Bun', description: 'Sweet and savoury garlic bun.', price: 150 },
+      { id: 'bruschetta', name: 'Fresh Tomato Bruschetta Bites', description: '4 pieces.', price: 140 },
+      { id: 'cheese-garlic-bread', name: 'Cheese Garlic Bread', description: '4 pieces.', price: 160, signature: true },
+      { id: 'open-toast', name: 'Open Toast', description: 'Peanut butter or Nutella, with banana topping.', price: 100 },
+      { id: 'sprout-salad', name: 'Veg Sprout Salad', price: 159 },
+    ],
   },
   {
-    id: 'main-2',
-    name: 'Saffron-Poached Chilean Sea Bass',
-    subtitle: 'Baby Fennel, Sea Grapes & Kaffir Lime',
-    description: 'Sustainably sourced sea bass, saffron-infused shellfish broth, slow-cooked baby fennel, sea grapes, and kaffir lime essence.',
-    price: 'INR 3,400',
-    category: 'mains',
-    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=80',
-    tags: ['Seafood', 'Gluten Free'],
-    isChefSpecial: false,
-    isVeg: false,
-  },
-  {
-    id: 'main-3',
-    name: 'Roasted Duck Breast & Blood Orange',
-    subtitle: 'Grand Marnier Glaze & Parsnip Silk',
-    description: 'Dry-aged spiced duck breast, blood orange and Grand Marnier sauce, parsnip silk, and charred Romanesco broccoli.',
-    price: 'INR 2,950',
-    category: 'mains',
-    image: 'https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=900&q=80',
-    tags: ['Heritage Recipe'],
-    isChefSpecial: true,
-    isVeg: false,
-  },
-  {
-    id: 'main-4',
-    name: 'Black Truffle Carnaroli Risotto',
-    subtitle: 'Aged Parmesan & Summer Truffle',
-    description: 'Aged Carnaroli rice slowly cooked in vegetable broth with 36-month Parmigiano-Reggiano and fresh summer truffles.',
-    price: 'INR 2,100',
-    category: 'mains',
-    image: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=900&q=80',
-    tags: ['Vegetarian', 'Classic'],
-    isChefSpecial: false,
-    isVeg: true,
-  },
-  {
-    id: 'tasting-1',
-    name: `The ${SITE_CONFIG.name} Seven-Course Tasting`,
-    subtitle: 'Land, Sea & Seasonal Harvest',
-    description: 'A multi-sensory journey across land, sea, and the seasonal harvest. A custom wine pairing from our head wine steward is also available.',
-    price: 'INR 7,500 per guest',
-    category: 'tasting',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
-    tags: ['Chef Experience', 'Reservation Required'],
-    isChefSpecial: true,
-    isVeg: false,
-  },
-  {
-    id: 'tasting-2',
-    name: 'Seven-Course Botanical Tasting',
-    subtitle: 'A Seasonal Vegetarian Journey',
-    description: 'A seven-course celebration of biodynamic root vegetables, rare foraged mushrooms, fermented aromatics, and botanical broths.',
-    price: 'INR 6,200 per guest',
-    category: 'tasting',
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
-    tags: ['Pure Vegetarian', 'Seasonal Foraging'],
-    isChefSpecial: true,
-    isVeg: true,
-  },
-  {
-    id: 'dessert-1',
-    name: 'Valrhona 72% Dark Chocolate Gold Sphere',
-    subtitle: 'Warm Salted Caramel & Tonka Bean Gelato',
-    description: 'A smoked dark chocolate dome melted tableside with hot salted caramel, tonka bean gelato, and hazelnut praline dust.',
-    price: 'INR 1,150',
-    category: 'desserts',
-    image: 'https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=900&q=80',
-    tags: ['Signature', 'Tableside Experience'],
-    isChefSpecial: true,
-    isVeg: true,
-  },
-  {
-    id: 'dessert-2',
-    name: 'Madagascan Vanilla Layered Pastry',
-    subtitle: 'Caramelized Pastry & Raspberry',
-    description: 'Caramelized layered pastry, whipped bourbon vanilla cream, tart raspberry sauce, and a dusting of edible gold.',
-    price: 'INR 950',
-    category: 'desserts',
-    image: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=900&q=80',
-    tags: ['Classic Pastry'],
-    isChefSpecial: false,
-    isVeg: true,
-  },
-  {
-    id: 'dessert-3',
-    name: 'Yuzu & Meyer Lemon Tartlet',
-    subtitle: 'Torched Meringue & Candied Citrus',
-    description: 'A crisp shortbread crust, tangy Japanese yuzu curd, torched Italian meringue, and candied citrus zest.',
-    price: 'INR 900',
-    category: 'desserts',
-    image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=80',
-    tags: ['Citrus', 'Light'],
-    isChefSpecial: false,
-    isVeg: true,
-  },
-  {
-    id: 'cocktail-1',
-    name: 'The Golden Amber Old Fashioned',
-    subtitle: 'Saffron Bitters & Charred Honeycomb',
-    description: 'Eighteen-year Japanese single malt whisky, rare saffron bitters, charred honeycomb, flamed orange peel, and 24-karat gold leaf.',
-    price: 'INR 1,650',
-    category: 'cocktails',
-    image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80',
-    tags: ['Cocktail', 'Signature'],
-    isChefSpecial: true,
-    isVeg: true,
-  },
-  {
-    id: 'cocktail-2',
-    name: 'Smoked Rosemary Champagne Cocktail',
-    subtitle: 'Gin, Lemon & Hickory-Rosemary Smoke',
-    description: 'Artisanal gin, clarified lemon nectar, Brut Imperial champagne, and aromatic hickory-rosemary smoke.',
-    price: 'INR 1,450',
-    category: 'cocktails',
-    image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80',
-    tags: ['Champagne Cocktail'],
-    isChefSpecial: false,
-    isVeg: true,
-  },
-  {
-    id: 'cocktail-3',
-    name: 'Velvet Midnight Espresso Martini',
-    subtitle: 'Single-Origin Espresso & Vanilla Foam',
-    description: 'Premium vodka, freshly pulled Ethiopian single-origin espresso, coffee liqueur, Madagascar vanilla foam, and cocoa nibs.',
-    price: 'INR 1,350',
-    category: 'cocktails',
-    image: 'https://images.unsplash.com/photo-1545438102-799c3991ffb2?auto=format&fit=crop&w=900&q=80',
-    tags: ['After-Dinner Drink'],
-    isChefSpecial: false,
-    isVeg: true,
+    id: 'add-ons', title: 'Add-ons',
+    items: [
+      { id: 'flavour', name: 'Vanilla / Caramel / Hazelnut / Irish / Coconut', price: 40 },
+      { id: 'plant-milk', name: 'Oat Milk / Almond Milk', price: 80 },
+      { id: 'cheese', name: 'Cheese', price: 50 },
+      { id: 'espresso-shot', name: 'Espresso Shot', price: 50 },
+      { id: 'ice-cream-scoop', name: 'Extra Scoop of Ice Cream', price: 30 },
+    ],
   },
 ]
+
+const featuredPhotos = {
+  'barrel-brew': { photo: barrelBrew, label: 'Bold & black', caption: 'Our signature barrel brew, served over ice.' },
+  'spanish-latte': { photo: spanishLatte, label: 'Smooth & creamy', caption: 'Espresso softened with milk and condensed milk. Hot or iced.' },
+  'brownie-frappe': { photo: brownieFrappe, label: 'Blended & chilled', caption: 'A brownie frappé blended with ice cream.' },
+  'garden-panini': { photo: panini, label: 'Coffee break bites', caption: 'Toasted, loaded with vegetables and served with potato wedges.' },
+}
+
+export const FEATURED_ITEMS = MENU_SECTIONS.flatMap((section) =>
+  section.items.flatMap((item) => {
+    const feature = featuredPhotos[item.id as keyof typeof featuredPhotos]
+    const featuredPrice = item.price ?? item.hot ?? item.iced
+    return feature && featuredPrice !== undefined ? [{ ...item, ...feature, featuredPrice }] : []
+  }),
+)
+
+export const formatPrice = (price: number) => `₹${price}`

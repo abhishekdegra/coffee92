@@ -1,0 +1,601 @@
+:root {
+  --coffee-ink: #14100e;
+  --coffee-panel: #201915;
+  --coffee-paper: #fff6e8;
+  --coffee-muted: #d5c4b6;
+  --coffee-yellow: #ffc329;
+  --coffee-line: #49382c;
+}
+
+.coffee-page {
+  min-height: 65vh;
+  background: var(--coffee-ink);
+  color: var(--coffee-paper);
+}
+
+.coffee-shell {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+.coffee-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(51rem, max(42rem, 89svh));
+  background: #1b110d;
+}
+
+.coffee-hero-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(91%, 94rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 53%;
+  z-index: -2;
+}
+
+.coffee-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #17100e 3%, rgb(23 16 14 / 96%) 27%, rgb(23 16 14 / 45%) 61%, transparent 88%),
+    linear-gradient(0deg, #14100e, transparent 24%);
+}
+
+.coffee-hero-content {
+  padding-block: 9rem 6rem;
+}
+
+.coffee-kicker {
+  color: var(--coffee-yellow);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.coffee-hero h1,
+.coffee-page-heading h1 {
+  margin-block: 0.4em 0.32em;
+  font-size: clamp(3.15rem, 7.3vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+  text-wrap: balance;
+}
+
+.coffee-hero h1 {
+  max-width: 12ch;
+  margin-top: 0.24em;
+}
+
+.coffee-hero-content > p:not(.coffee-kicker),
+.coffee-page-heading p:not(.coffee-kicker),
+.coffee-visit p:not(.coffee-kicker),
+.coffee-info p {
+  max-width: 41rem;
+  color: var(--coffee-muted);
+  line-height: 1.65;
+  font-size: clamp(1rem, 1.65vw, 1.125rem);
+}
+
+.coffee-hero-content > p:not(.coffee-kicker) {
+  max-width: 29rem;
+}
+
+.coffee-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.65rem;
+}
+
+.coffee-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border: 1px solid var(--coffee-yellow);
+  border-radius: 0.4rem;
+  padding: 0.7rem 1rem;
+  background: var(--coffee-yellow);
+  color: #1a1008;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.coffee-button:hover {
+  background: #ffd360;
+  border-color: #ffd360;
+}
+
+.coffee-button-outline {
+  background: transparent;
+  border-color: #9f8271;
+  color: var(--coffee-paper);
+}
+
+.coffee-button-outline:hover {
+  background: #302018;
+  border-color: var(--coffee-yellow);
+}
+
+.coffee-text-link {
+  display: inline-block;
+  color: var(--coffee-yellow);
+  font-weight: 750;
+  text-underline-offset: 0.3em;
+  text-decoration: underline;
+}
+
+.coffee-text-link:hover {
+  color: #ffda7a;
+}
+
+.coffee-featured,
+.coffee-visit {
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+
+.coffee-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.coffee-section-heading h2,
+.coffee-visit h2,
+.coffee-info h2 {
+  margin-block: 0.3em;
+  font-size: clamp(2rem, 4.1vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.coffee-feature-grid,
+.coffee-menu-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.coffee-feature {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--coffee-line);
+  border-radius: 0.7rem;
+  background: var(--coffee-panel);
+}
+
+.coffee-feature:hover {
+  border-color: var(--coffee-yellow);
+}
+
+.coffee-feature img,
+.coffee-visit img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.coffee-feature-content {
+  padding: clamp(1rem, 2.5vw, 1.45rem);
+}
+
+.coffee-feature-label {
+  color: var(--coffee-yellow);
+  font-weight: 750;
+  font-size: 0.875rem;
+}
+
+.coffee-feature-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-block: 0.35rem;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+}
+
+.coffee-feature-title span {
+  color: var(--coffee-yellow);
+  white-space: nowrap;
+}
+
+.coffee-feature p {
+  color: var(--coffee-muted);
+}
+
+.coffee-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5.5rem);
+  border-top: 1px solid var(--coffee-line);
+}
+
+.coffee-visit img {
+  aspect-ratio: 16 / 9;
+  border-radius: 0.65rem;
+}
+
+.coffee-visit .coffee-text-link {
+  margin-top: 1.25rem;
+}
+
+.coffee-page-heading {
+  padding-block: clamp(7rem, 13vw, 10rem) clamp(1.45rem, 4vw, 3rem);
+}
+
+.coffee-page-heading h1 {
+  font-size: clamp(3rem, 6.7vw, 6rem);
+  margin-block: 0.21em 0.22em;
+}
+
+.coffee-menu {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.coffee-menu-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(13rem, 27rem);
+  align-items: end;
+  gap: 1.3rem 3rem;
+}
+
+.coffee-menu-intro figure {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--coffee-line);
+  border-radius: 0.65rem;
+}
+
+.coffee-menu-intro img {
+  width: 100%;
+  height: clamp(9.5rem, 18vw, 13.5rem);
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.coffee-menu-intro figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.1rem 0.85rem 0.45rem;
+  background: linear-gradient(transparent, rgb(20 13 9 / 80%));
+  color: var(--coffee-paper);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.coffee-menu-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.coffee-menu-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--coffee-line);
+  border-radius: 2rem;
+  padding: 0.45rem 0.85rem;
+  color: var(--coffee-paper);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.coffee-menu-nav a:hover {
+  border-color: var(--coffee-yellow);
+  color: var(--coffee-yellow);
+}
+
+.coffee-menu-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 1rem 1.45rem;
+  color: var(--coffee-muted);
+  font-size: 0.875rem;
+}
+
+.coffee-menu-legend svg,
+.coffee-menu-star {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--coffee-yellow);
+  fill: var(--coffee-yellow);
+}
+
+.coffee-menu-star {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline: 0.45rem 0.1rem;
+}
+
+.coffee-menu-grid {
+  align-items: start;
+}
+
+.coffee-menu-section {
+  padding: clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid var(--coffee-line);
+  border-top: 2px solid var(--coffee-yellow);
+  border-radius: 0.65rem;
+  background: var(--coffee-panel);
+}
+
+.coffee-menu-section,
+.coffee-menu-section tr {
+  scroll-margin-top: 6rem;
+}
+
+.coffee-menu-section tr:target > * {
+  background: #3a2b18;
+}
+
+.coffee-menu-section h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.coffee-menu-note {
+  color: var(--coffee-muted);
+  margin-top: 0.35rem;
+}
+
+.coffee-menu table {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+}
+
+.coffee-menu thead th {
+  padding: 0.35rem 0 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--coffee-muted);
+  text-align: right;
+}
+
+.coffee-menu tbody th,
+.coffee-menu td {
+  border-top: 1px solid var(--coffee-line);
+  vertical-align: top;
+  padding-block: 0.82rem;
+}
+
+.coffee-menu tbody th {
+  width: 100%;
+  padding-right: 0.25rem;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.coffee-menu td {
+  padding-left: clamp(0.55rem, 1.7vw, 1.1rem);
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--coffee-yellow);
+}
+
+.coffee-unavailable,
+.coffee-menu-description {
+  color: var(--coffee-muted);
+}
+
+.coffee-menu-description {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.coffee-info {
+  padding-block: 0.75rem clamp(3rem, 7vw, 6rem);
+}
+
+.coffee-info .coffee-visit {
+  border: 0;
+  padding-block: 0 2rem;
+}
+
+.coffee-gallery-photo {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--coffee-line);
+  border-radius: 0.65rem;
+  background: var(--coffee-panel);
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.coffee-gallery-photo:hover {
+  border-color: var(--coffee-yellow);
+}
+
+.coffee-gallery-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coffee-gallery-photo span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.6rem 1rem 0.75rem;
+  background: linear-gradient(transparent, rgb(20 13 9 / 90%));
+  color: var(--coffee-paper);
+  font-weight: 750;
+}
+
+.coffee-photo-dialog {
+  width: min(92vw, 65rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--coffee-line);
+  border-radius: 0.7rem;
+  background: var(--coffee-panel);
+  color: var(--coffee-paper);
+}
+
+.coffee-photo-dialog::backdrop {
+  background: rgb(14 9 7 / 88%);
+}
+
+.coffee-photo-dialog button {
+  position: absolute;
+  inset: 0.9rem 0.9rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--coffee-ink);
+  cursor: pointer;
+}
+
+.coffee-photo-dialog img {
+  width: 100%;
+  max-height: 76svh;
+  object-fit: contain;
+}
+
+.coffee-photo-dialog figcaption {
+  padding: 0.85rem 1rem;
+}
+
+.coffee-footer {
+  background: #110d0b;
+  color: var(--coffee-paper);
+  border-top: 1px solid var(--coffee-line);
+  padding-block: 2.5rem 4rem;
+}
+
+.coffee-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.coffee-footer strong {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.coffee-footer p {
+  color: var(--coffee-muted);
+}
+
+.coffee-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.coffee-footer a:hover {
+  color: var(--coffee-yellow);
+}
+
+.coffee-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  max-width: 42rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--coffee-line);
+  border-radius: 0.7rem;
+  background: var(--coffee-panel);
+}
+
+.coffee-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.coffee-form :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  color: var(--coffee-paper);
+  border: 1px solid #836a59;
+  background: var(--coffee-ink);
+  border-radius: 0.35rem;
+  padding: 0.65rem;
+}
+
+.coffee-form-wide {
+  grid-column: 1 / -1;
+}
+
+.coffee-form .coffee-button {
+  justify-self: start;
+}
+
+:is(.coffee-page, .coffee-footer) :focus-visible {
+  outline: 2px solid var(--coffee-yellow);
+  outline-offset: 4px;
+}
+
+@media (min-width: 68rem) {
+  .coffee-feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .coffee-shell {
+    width: min(100% - 2rem, 76rem);
+  }
+
+  .coffee-hero {
+    min-height: 0;
+    align-items: end;
+  }
+
+  .coffee-hero-photo {
+    position: absolute;
+    width: 100%;
+    height: min(23rem, 56svh);
+    object-position: 77% center;
+  }
+
+  .coffee-hero::before {
+    background: linear-gradient(to bottom, rgb(20 14 11 / 38%) 0, transparent 6rem, transparent 12rem, #19110e min(23rem, 56svh));
+  }
+
+  .coffee-hero-content {
+    padding-block: min(19rem, 48svh) 2.7rem;
+  }
+
+  .coffee-hero h1 {
+    font-size: clamp(3rem, 11vw, 4.25rem);
+  }
+
+  .coffee-feature-grid,
+  .coffee-menu-intro,
+  .coffee-menu-grid,
+  .coffee-visit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

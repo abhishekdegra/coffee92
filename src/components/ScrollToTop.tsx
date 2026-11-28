@@ -6,9 +6,10 @@ import { useLocation } from 'react-router-dom'
  * without lag or jank, synchronizing with both native window and Lenis smooth scroll.
  */
 export const ScrollToTop = () => {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
+    if (hash) return
     // Instant scroll to top on route transition
     window.scrollTo({
       top: 0,
@@ -20,7 +21,7 @@ export const ScrollToTop = () => {
     if (typeof window !== 'undefined' && (window as unknown as { __lenis?: { scrollTo: (target: number, opts: { immediate: boolean }) => void } }).__lenis) {
       ;(window as unknown as { __lenis: { scrollTo: (target: number, opts: { immediate: boolean }) => void } }).__lenis.scrollTo(0, { immediate: true })
     }
-  }, [pathname])
+  }, [pathname, hash])
 
   return null
 }

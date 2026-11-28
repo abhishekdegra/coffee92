@@ -1,36 +1,25 @@
-import React from 'react'
-import { About } from '../components/About'
-import { Chef } from '../components/Chef'
-import { GastronomyTimeline } from '../components/GastronomyTimeline'
-import { GoldDivider } from '../components/ui/GoldDivider'
+import { Link } from 'react-router-dom'
+import storefront from '../assets/coffee-92-storefront.webp'
 import { SITE_CONFIG } from '../config/site'
 
-export const StoryPage: React.FC = () => {
+export function StoryPage() {
   return (
-    <div className="pt-24 sm:pt-28 pb-16 overflow-x-hidden">
-      {/* Page Header */}
-      <div className="text-center max-w-3xl mx-auto px-6 pt-10 sm:pt-14 pb-4">
-        <span className="section-tag">
-          Philosophy &bull; Heritage &bull; Craft
-        </span>
-        <h1 className="font-cinzel text-4xl sm:text-5xl md:text-6xl font-bold text-[#edebe6] mt-2 mb-4 leading-tight">
-          The {SITE_CONFIG.name} Journey
-        </h1>
-        <GoldDivider className="my-5" />
-        <p className="font-serif italic text-base sm:text-lg text-[#a5a8b5] font-light max-w-2xl mx-auto leading-relaxed">
-          From mountain dawn foraging to the whisper of late-night Binchotan coals, discover the ethos that defines our culinary sanctum.
-        </p>
-      </div>
-
-      {/* 1. Our Story & Heritage */}
-      <About />
-
-      {/* 2. Executive Chef Julien Valmont */}
-      <Chef />
-
-      {/* 3. Horological Gastronomy Timeline */}
-      <GastronomyTimeline />
+    <div className="coffee-page">
+      <header className="coffee-shell coffee-page-heading">
+        <p className="coffee-kicker">{SITE_CONFIG.name}</p>
+        <h1>A café built around coffee.</h1>
+        <p>Look for the yellow awning, settle in, and find your next favourite cup.</p>
+      </header>
+      <section className="coffee-shell coffee-info">
+        <div className="coffee-visit">
+          <img src={storefront} alt="Coffee 92’s yellow awning and café entrance" />
+          <div>
+            <h2>From bold brews to creamy classics.</h2>
+            <p>Try a cold brew tonic, a Vietnamese drip coffee or a fresh AeroPress. For something creamy, order a Spanish Latte or a Brownie Signature Frappé. There are toasted paninis and garlic bread when you want a bite to go with it.</p>
+            <div className="coffee-actions"><Link to="/menu" className="coffee-button">Explore the menu</Link></div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
-
