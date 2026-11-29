@@ -1,30 +1,36 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown, Sparkles, MessageCircle, ArrowRight } from 'lucide-react'
 import { MagneticButton } from './ui/MagneticButton'
 import { SITE_CONFIG } from '../config/site'
+import storefront from '../assets/coffee-92-storefront.webp'
 
 export const Hero: React.FC = () => {
+  const reduceMotion = useReducedMotion()
+
   return (
     <section id="hero" className="hero-section relative w-full min-h-screen lg:h-screen flex flex-col justify-between items-center overflow-hidden bg-[#08090b] pt-20 sm:pt-28 pb-5 sm:pb-8">
-      {/* Background Hero Image with Slow Parallax/Zoom & Multi-layered Vignette */}
-      <div className="absolute inset-0 z-0">
+      {/* Keep the storefront sign below the fixed navigation as the camera pushes in. */}
+      <div className="absolute inset-x-0 top-16 bottom-0 z-0 overflow-hidden sm:top-[4.5rem] lg:top-[4.875rem]">
         <motion.img
-          src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=80"
-          srcSet="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1280&q=80 1280w, https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1600&q=80 1600w"
-          sizes="100vw"
+          src={storefront}
+          width={1672}
+          height={941}
           alt=""
           aria-hidden="true"
           fetchPriority="high"
           decoding="async"
-          initial={{ scale: 1.06 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 6, ease: 'easeOut' }}
-          className="hero-background-image w-full h-full object-cover object-center gpu-layer will-change-transform"
+          initial={{ scale: 1 }}
+          animate={{ scale: reduceMotion ? 1 : 1.085 }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 12, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
+          className="hero-background-image h-full w-full origin-top object-cover object-top gpu-layer will-change-transform max-md:h-[min(72%,152vw)] max-md:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]"
         />
         {/* Cinematic Vignette Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08090b] via-[#08090b]/75 to-[#08090b]/60 hero-bottom-vignette transition-all duration-700" />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#08090b] via-[#08090b]/75 to-[#08090b]/60 hero-bottom-vignette transition-all duration-700"
+          style={{ maskImage: 'linear-gradient(to bottom, rgb(0 0 0 / 28%), rgb(0 0 0 / 45%) 17%, black 38%)' }}
+        />
         <div className="absolute inset-0 bg-radial from-transparent via-[#08090b]/40 to-[#08090b]/90 hero-radial-vignette transition-all duration-700" />
       </div>
 
